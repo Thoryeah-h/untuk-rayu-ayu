@@ -140,6 +140,7 @@
     align-items: center;
     justify-content: space-between;
     padding: calc(0.95rem + env(safe-area-inset-top, 0px)) 1.25rem 0.75rem;
+    background: linear-gradient(to bottom, rgba(252, 244, 250, 0.94) 0%, rgba(252, 244, 250, 0.52) 72%, transparent 100%);
     pointer-events: none;
   }
   .topbar > * { pointer-events: auto; }
@@ -223,10 +224,6 @@
   .slide {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: calc(4.7rem + env(safe-area-inset-top, 0px)) 1.5rem calc(5.6rem + env(safe-area-inset-bottom, 0px));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -261,18 +258,40 @@
   .slide.active .rv.d4 { transition-delay: 0.58s; }
 
   .slide-inner {
+    display: block;
     width: 100%;
-    max-width: 960px;
-    max-height: 100%;
+    height: 100%;
     overflow-y: auto;
-    scrollbar-width: none;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding: calc(4.7rem + env(safe-area-inset-top, 0px)) 1.3rem calc(6.2rem + env(safe-area-inset-bottom, 0px));
+    scrollbar-width: thin;
+    scrollbar-color: rgba(183, 132, 199, 0.3) transparent;
+  }
+  .slide-inner::-webkit-scrollbar { width: 5px; }
+  .slide-inner::-webkit-scrollbar-thumb { background: rgba(183, 132, 199, 0.3); border-radius: 99px; }
+
+  .slide-box {
+    width: 100%;
+    max-width: 940px;
+    margin: 0 auto;
+    min-height: calc(100dvh - 11.4rem);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 0.5rem 0;
+    align-items: center;
   }
-  .slide-inner::-webkit-scrollbar { display: none; }
+  .slide-box.text-center { text-align: center; max-width: 680px; }
+  .slide-box.envelope-wrap { text-align: center; }
+
+  @media (max-height: 700px), (max-width: 760px) {
+    .slide-box {
+      min-height: 0;
+      justify-content: flex-start;
+      padding-top: 0.45rem;
+    }
+  }
 
   /* Cover Envelope */
   .envelope-wrap {
@@ -761,9 +780,13 @@
     .frame img { max-height: 35dvh; }
     .corner-deco { font-size: 1.15rem; opacity: 0.35; }
     .pill-label-hide { display: none; }
-    .slide {
-      padding: calc(4.2rem + env(safe-area-inset-top, 0px)) 1.15rem calc(5.2rem + env(safe-area-inset-bottom, 0px));
+    .slide-inner {
+      padding: calc(4.4rem + env(safe-area-inset-top, 0px)) 1.05rem calc(6.2rem + env(safe-area-inset-bottom, 0px));
     }
+    .body-copy { font-size: 1.05rem; line-height: 1.66; }
+    .body-copy.compact { font-size: 0.99rem; line-height: 1.64; }
+    .body-copy.quote { font-size: 1.24rem; }
+    .letter-card { padding: 1.35rem 1.15rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -807,7 +830,7 @@
 
   <!-- SLIDE 0: COVER -->
   <section class="slide active" data-fx="fade-blur" data-mood="blossom" data-chapter="Sampul">
-    <div class="slide-inner envelope-wrap">
+    <div class="slide-inner"><div class="slide-box envelope-wrap">
       <div class="eyebrow rv d1">Surat Lembut · Dengan Hati yang Tenang</div>
       <h1 class="cover-title rv d2">Untuk Rayu</h1>
       <p class="cover-sub rv d3">Beberapa kata tulus sebelum aku benar-benar menutup cerita yang lama.</p>
@@ -828,12 +851,12 @@
         </button>
         <div class="cover-hint">Ketuk bunganya ya · atau gunakan panah →</div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 1: SELAMAT -->
   <section class="slide" data-fx="slide-up" data-mood="blossom" data-chapter="Selamat">
-    <div class="slide-inner">
+    <div class="slide-inner"><div class="slide-box">
       <div class="split">
         <div class="text-col text-left">
           <div class="eyebrow rv d1">01 · Pembuka 🌸</div>
@@ -847,23 +870,23 @@
           </figure>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 2: SUDUT PANDANG -->
   <section class="slide" data-fx="slide-left" data-mood="lavender" data-chapter="Sudut Pandang">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="letter-card rv d1">
         <div class="eyebrow">02 · Sekadar Berbagi Cerita 🪻</div>
         <div class="floral-divider">✿</div>
         <p class="body-copy rv d2">Namun, ada beberapa hal yang ingin aku sampaikan, bukan untuk mengubah pandanganmu terhadap David, bukan pula untuk membuatmu meragukan hubungan kalian. Aku hanya ingin menyampaikan sesuatu dari sudut pandang seseorang yang pernah berada di posisi yang berbeda, seseorang yang punya cerita panjang dengan orang yang sekarang menjadi bagian dari hidupmu.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 3: CERITA & LUKA -->
   <section class="slide" data-fx="zoom-in" data-mood="lavender" data-chapter="Setiap Cerita">
-    <div class="slide-inner">
+    <div class="slide-inner"><div class="slide-box">
       <div class="split reverse">
         <div class="text-col text-left">
           <div class="eyebrow rv d1">03 · Yang Pernah Ada 🌼</div>
@@ -876,23 +899,23 @@
           </figure>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 4: PERNAH MENYAYANGI -->
   <section class="slide" data-fx="fade-blur" data-mood="petal" data-chapter="Usaha Dulu">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="letter-card rv d1">
         <div class="eyebrow">04 · Yang Pernah Kuusahakan 🌸</div>
         <div class="floral-divider">🌷</div>
         <p class="body-copy compact rv d2">Aku pernah benar-benar menyayangi David. Aku pernah mengusahakan hubungan itu, memberikan kesempatan, mencoba memahami keadaan, bahkan berkali-kali mengesampingkan perasaanku sendiri demi mempertahankan sesuatu yang saat itu aku pikir masih bisa diperbaiki. Ada banyak hal yang terjadi di antara kami, termasuk hal-hal yang membuatku mempertanyakan harga diriku sendiri, merasa tidak cukup, dan akhirnya harus berhadapan dengan banyak hal yang sebelumnya tidak pernah aku bayangkan akan kualami.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 5: BUKAN SIMPATI -->
   <section class="slide" data-fx="slide-up" data-mood="lavender" data-chapter="Bukan Utang">
-    <div class="slide-inner">
+    <div class="slide-inner"><div class="slide-box">
       <div class="split">
         <div class="text-col text-left">
           <div class="eyebrow rv d1">05 · Tanpa Beban 💌</div>
@@ -905,33 +928,33 @@
           </figure>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 6: JANGAN KEHILANGAN DIRIMU -->
   <section class="slide" data-fx="slide-left" data-mood="sage" data-chapter="Jaga Dirimu">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="letter-card rv d1">
         <div class="eyebrow">06 · Pesan Kecil Untukmu 🌿</div>
         <div class="floral-divider">🌼</div>
         <p class="body-copy compact rv d2">Satu hal yang ingin aku sampaikan adalah, jangan sampai kamu kehilangan dirimu sendiri dalam hubungan ini. Jangan takut untuk menyampaikan apa yang kamu rasakan, jangan membiasakan diri menerima sesuatu yang sebenarnya menyakitimu, dan jangan merasa harus terus-menerus membuktikan bahwa kamu layak untuk dipilih. Hubungan seharusnya bukan tempat seseorang berlomba untuk menjadi yang paling pantas dicintai.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 7: TIDAK MEMBENCI -->
   <section class="slide" data-fx="fade-blur" data-mood="blossom" data-chapter="Bukan Lawan">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="eyebrow rv d1">07 · Sesama Manusia 🌷</div>
       <div class="floral-divider rv d1">✿</div>
       <p class="body-copy quote rv d2">Aku juga ingin kamu tahu bahwa aku tidak membencimu. Aku tidak menganggapmu sebagai seseorang yang harus aku kalahkan atau seseorang yang mengambil sesuatu dariku.</p>
       <p class="body-copy compact rv d3" style="margin-top:1.15rem; color: var(--ink-muted);">Kita sama-sama manusia yang punya perasaan, harapan, dan mungkin ketakutan masing-masing. Aku tidak ingin menjadikan kita dua orang yang harus saling berhadapan hanya karena pernah memiliki keterkaitan dengan orang yang sama.</p>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 8: PELAJARAN & KONSISTENSI -->
   <section class="slide" data-fx="zoom-in" data-mood="petal" data-chapter="Tindakan Nyata">
-    <div class="slide-inner">
+    <div class="slide-inner"><div class="slide-box">
       <div class="split reverse">
         <div class="text-col text-left">
           <div class="eyebrow rv d1">08 · Tentang Bertumbuh 🪻</div>
@@ -944,33 +967,33 @@
           </figure>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 9: HARAPAN BAHAGIA -->
   <section class="slide" data-fx="slide-up" data-mood="blossom" data-chapter="Doa Baik">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="letter-card rv d1">
         <div class="eyebrow">09 · Doa Untukmu 🌸</div>
         <div class="floral-divider">🌷</div>
         <p class="body-copy rv d2">Terakhir, aku benar-benar berharap kamu bahagia. Kalau David memang bisa menjadi seseorang yang baik untukmu, semoga dia bisa membuktikannya melalui caranya memperlakukanmu setiap hari. Semoga kamu mendapatkan ketulusan, kepastian, rasa aman, dan kasih sayang yang tidak membuatmu harus mempertanyakan keberadaanmu sendiri.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 10: BELAJAR MENERIMA -->
   <section class="slide" data-fx="slide-left" data-mood="sage" data-chapter="Memulihkan Diri">
-    <div class="slide-inner text-center">
+    <div class="slide-inner"><div class="slide-box text-center">
       <div class="eyebrow rv d1">10 · Langkahku Sekarang 🌿</div>
       <p class="body-copy rv d2">Aku sedang belajar untuk menerima bahwa hidup orang lain akan terus berjalan, termasuk hidup seseorang yang pernah menjadi bagian besar dari hidupku. Aku juga sedang berusaha membangun kembali bagian-bagian diriku yang sempat hilang selama perjalanan itu.</p>
       <div class="floral-divider rv d3">🌼</div>
       <p class="body-copy compact rv d3" style="color: var(--ink-muted);">Jadi, aku tidak mengirimkan ini untuk meminta tempat dalam kehidupan kalian. Aku hanya ingin menutup sebagian dari cerita yang selama ini terasa begitu berat untuk kubawa sendiri.</p>
-    </div>
+    </div></div>
   </section>
 
   <!-- SLIDE 11: PENUTUP -->
   <section class="slide" data-fx="zoom-in" data-mood="blossom" data-chapter="Penutup">
-    <div class="slide-inner">
+    <div class="slide-inner"><div class="slide-box">
       <div class="split">
         <div class="text-col text-left">
           <div class="eyebrow rv d1">11 · Penutup 🤍</div>
@@ -987,7 +1010,7 @@
           </figure>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
 </main>
@@ -1170,7 +1193,7 @@
   stage.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].screenX - tx;
     const dy = e.changedTouches[0].screenY - ty;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
       if (dx < 0) goTo(current + 1);
       else goTo(current - 1);
     }
